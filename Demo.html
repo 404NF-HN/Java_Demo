@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<html>
+    <head style="background-color: coral;">
+        <meta charset="UTF-8">
+        <title>大杂烩这一块</title>
+        <style>
+            p{
+                color: red;
+                font-size: 16px;
+            }
+            .Headline1{
+                color: blue;
+            }
+            h2{
+                color: green;
+            }
+            h3{
+                color: yellow;
+            }
+            /* 子元素选择器 */
+            .father > .son{
+                color: grey;
+            }
+            /* 通用选择器 */
+            *{
+                font-weight: bolder;
+            }
+            /* 后代选择器 */
+            .father p{
+                color: brown;
+            }
+            /* 兄弟选择器 */
+            /* ul + ol{
+                color: blueviolet;
+            } */
+            /* 伪类选择器 */
+            #Headline2:hover{
+                background-color: chartreuse;
+            }
+            .list-wrap{
+                text-align: center;
+                background-color: antiquewhite;
+                border-left-style: solid;
+                border-left-color: brown;
+                border-left-width: 20px;
+                border-right-style: solid;
+                border-right-color: brown;
+                border-right-width: 20px;
+                background-image: url("QQ图片20250804101446");
+                width: 25%;
+                margin: auto;
+                transition: 0.3s;
+            }
+            .list-wrap:hover{
+                width: 35%;
+            }
+            ul,ol{
+                display: inline-block; /* 关键：让列表宽度刚好包住内容，而不是占满一行 */
+                text-align: left;
+                padding-left: 0;
+            }
+            li{
+                list-style-position: inside; /* 符号和文字一起在li里面 */
+            }
+            .table-wrap{
+                text-align: center;
+                font-size: 18px;
+            }
+            table{
+                border-collapse: collapse;
+                border: solid;
+                margin: auto;
+                width: 50%;
+            }
+            th, td{
+                border: solid 2px;
+            }
+            .box1{
+                text-align: center;
+                width: 25%;
+                height: 150px;
+                background-color: antiquewhite;
+                margin: auto;
+                margin-bottom: 25px;
+                display: flex;
+                justify-content: center;
+                align-items: center; 
+                border-left-style: solid;
+                border-left-color: brown;
+                border-left-width: 20px;
+                border-right-style: solid;
+                border-right-color: brown;
+                border-right-width: 20px;
+                transition: 0.3s;
+            }
+            .box1:hover{
+                width: 35%;
+            }
+            .box0-1{
+                width: 50px;
+                height: 100vh;
+                background-color: brown;
+                position: fixed;
+                top: 0;
+                left: 0;
+                transition: 0.3s;
+            }
+            .box0-1:hover{
+                width: 200px;
+            }
+            .box0-2{
+                width: 50px;
+                height: 100vh;
+                background-color: brown;
+                position: fixed;
+                top: 0;
+                right: 0;
+                transition: 0.3s;
+            }
+            .box0-2:hover{
+               width: 200px;
+            }
+        </style>
+    </head>
+    <body style="background-color: peachpuff;">
+        <div>
+            <script>
+                console.log("内联样式");
+                alert("注意：注意：注意：请输入文本");
+            </script>
+        </div>
+        <div class="father" id="Textlabel1" style="text-align: center;">
+            <h1 id="Headline1" class="Headline1">文本标签练习这一块</h1>
+            <h2>这是第二个标题</h2>
+            <h3>这是第三个标题</h3>
+
+            <div class="box0-1" id="LeftBar"></div>
+            <div class="box0-2" id="RightBar"></div>
+            <script>
+                let leftBar = document.getElementById("LeftBar");
+                let rightBar = document.getElementById("RightBar");
+                function toggleColor(element) {
+                    if (element.style.background === "skyblue") {
+                        element.style.background = "brown";
+                    }
+                    else {
+                        element.style.background = "skyblue";
+                    }
+                }
+                leftBar.onclick = function() {
+                    toggleColor(this);
+                };
+                rightBar.onclick = function() {
+                    toggleColor(this);
+                };
+            </script>
+
+            <div class="box1" id="TextTestBox">
+                <p>
+                    更改文本样式这一块<br>
+                    <b>加粗</b><br>
+                    <i>斜体</i><br>
+                    <u>下划线</u><br>
+                    <s>删除线</s>
+                </p>
+            </div>
+            
+            <div class="list-wrap" style="color: blueviolet;">
+                <ul>
+                    <li>无序列表这一块</li>
+                    <li>Unorder说是</li>
+                    <li>邵福瑞</li>
+                </ul><br>
+                <ol>
+                    <li>有序列表这一块</li>
+                    <li>Order说是</li>
+                    <li>嘉豪王</li>
+                </ol>
+            </div>
+
+            <div class="son" id="Table1" style="text-align: center;">
+                <div class="grandson">
+                    <p>你看不到我</p>
+                </div>
+
+                <div class="table-wrap">
+                    <button onclick="addRow()" style="margin-bottom: 15px;">新增</button>  
+                    <table border="2" id="Table">
+                        <tr>
+                            <th>姓名</th>
+                            <th>学号</th>
+                            <th>是否填写完成</th>
+                            <th>操作</th>
+                        </tr>
+                        <tr>
+                            <th>邵福瑞</th>
+                            <th>202511450001</th>
+                            <th>是</th>
+                            <th>   
+                                <button onclick="editRow(this)">编辑</button>     
+                                <button onclick="deleteRow(this)">删除</button>
+                            </th>
+                        </tr>
+                    </table>
+                    <script>
+                        function addRow() {
+                            let table = document.getElementsById("Table");
+                            let length = Table.rows.length;
+                            let newRow = Table.insertRow(length);
+                            
+                            let nameCol = newRow.insertCell(0);
+                            let numCol = newRow.insertCell(1);
+                            let statusCol = newRow.insertCell(2);
+                            let actionCol = newRow.insertCell(3);
+                            
+                            nameCol.innerHTML = "NaN";
+                            numCol.innerHTML = "NaN";
+                            statusCol.innerHTML = "NaN";
+                            actionCol.innerHTML = "<button onclick='editRow(this)'>编辑</button>     <button onclick='deleteRow(this)'>删除</button>";
+                        }
+                        function editRow(button) {
+                            let row = button.parentNode.parentNode;
+                            let name = row.cells[0];
+                            let num = row.cells[1];
+                            let status = row.cells[2];
+                            
+                            let inputName = prompt("请输入姓名：");
+                            let inputNum = prompt("请输入学号：");
+                            if(99999999999 > inputNum || inputNum > 999999999999) {
+                                alert("学号输入不合法！");
+                                return;
+                            }
+                            let inputStatus = prompt("请输入填写状态：是/否");
+                            if(inputStatus != "是" && inputStatus != "否") {
+                                alert("状态输入不合法！")
+                                return;
+                            }
+                            
+                            name.innerHTML = inputName;
+                            num.innerHTML = inputNum;
+                            status.innerHTML = inputStatus;
+                        }
+                        function deleteRow(button) {
+                            let row = button.parentNode.parentNode;
+                            row.parentNode.removeChild(row);
+                        }
+                    </script>
+                </div>
+            </div>
+        </div>
+        
+        <br>
+        <!-- horizontal rule -->
+        <hr>
+        
+        <div style="text-align: center;">
+            <h1 id="Headline2" class="Headline1">
+                属性大作战这一块
+            </h1>
+            <a
+                href="https://www.bing.com/"
+                target="_blank"
+                style="color: red;"
+                style="font-size: 24px;">
+                必应大小姐的超链接
+            </a>
+            <br><img src="QQ图片20250804101446" alt="不好意思图片坠机了" width="720" height="">
+                小馋猫
+            </image>
+            <br><span>
+                1145141919810
+            </span>
+        </div>
+        
+        <div style="text-align: center;">
+            <form>
+                <br><br><label for="username">用户名：</label>
+                <input type="text" id="username" placeholder="请输入文本">
+                
+                <br><br><label for="password">密码：</label>
+                <input type="password" id="password" placeholder="请输入密码">
+                
+                <br><br><span>性别：</span>
+                <input type="radio" name="gender">♂
+                <input type="radio" name="gender">♀
+                <input type="radio" name="gender">武装直升机
+
+                <br><br><label>性取向：</label>
+                <input type="checkbox" name="gender">♂
+                <input type="checkbox" name="gender">♀
+                <input type="checkbox" name="gender">L
+                <input type="checkbox" name="gender">G
+                <input type="checkbox" name="gender">B
+                <input type="checkbox" name="gender">T
+            </form>
+        </div>
+    </body>
+</html>
